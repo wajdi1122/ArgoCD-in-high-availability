@@ -1,0 +1,12 @@
+data:
+  url: "http://argocd.local:8080"
+  oidc.config: |
+    name: Keycloak
+    issuer: http://keycloak.local:8080/auth/realms/argocd
+    clientID: argocd
+    clientSecret: $oidc.keycloak.clientSecret
+    requestedScopes:
+      - openid
+      - profile
+      - email
+      - groups

@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-dev
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/miliwajdi744-bit/argocd-nginx-lab.git
+    targetRevision: HEAD
+    path: environments/dev
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nginx-dev
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

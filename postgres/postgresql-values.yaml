@@ -1,0 +1,20 @@
+auth:
+  username: keycloak
+  database: keycloak
+  existingSecret: postgresql-credentials
+  secretKeys:
+    adminPasswordKey: postgres-password
+    userPasswordKey: password
+
+architecture: standalone
+
+primary:
+  persistence:
+    enabled: true
+    storageClass: standard
+    size: 8Gi
+
+  service:
+    type: ClusterIP
+    ports:
+      postgresql: 5432

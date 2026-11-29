@@ -1,0 +1,13 @@
+persistence:
+  type: pvc
+  enabled: true
+  storageClassName: standard
+  accessModes:
+    - ReadWriteOnce
+  size: 5Gi
+
+admin:
+  existingSecret: grafana
+
+initChownData:
+  enabled: false

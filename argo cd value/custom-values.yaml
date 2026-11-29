@@ -1,0 +1,50 @@
+
+# Argo CD - High Availability Configuration
+
+server:
+  replicas: 2
+  pdb:
+    enabled: true
+    minAvailable: 1
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+
+repoServer:
+  replicas: 2
+  pdb:
+    enabled: true
+    minAvailable: 1
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+
+redis-ha:
+  enabled: true
+  hardAntiAffinity: true
+
+configs:
+  rbac:
+    policy.default: role:readonly
+    policy.matchMode: glob
+    scopes: '[groups]'
+    policy.csv: |
+      # Admin
+      p, role:admin, *, *, *, allow
+
+      # Developer
+      p, role:developer, applications, get, */*, allow
+      p, role:developer, applications, create, */*, allow
+      p, role:developer, applications, update, */*, allow
+      p, role:developer, applications, sync, */*, allow
+      p, role:developer, applications, action/*, */*, allow
+
+      # Viewer
+      p, role:viewer, applications, get, */*, allow
+
+      # Group mapping (lab)
+      g, argocd-admins, role:admin
+      g, argocd-developers, role:developer
+      g, argocd-viewers, role:viewer

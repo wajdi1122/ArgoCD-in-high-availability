@@ -1,0 +1,48 @@
+# Keycloak - Configuration
+#keycloak set secret admin credentials
+extraEnv: |
+  - name: KC_BOOTSTRAP_ADMIN_USERNAME
+    valueFrom:
+      secretKeyRef:
+        name: keycloak-admin-credentials
+        key: username
+  - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: keycloak-admin-credentials
+        key: password
+#keycloak set nember of replicas
+replicas: 2
+#keycloak set image repository and tag
+image:
+  repository: quay.io/keycloak/keycloak
+  tag: "26.8.1"
+  pullPolicy: IfNotPresent
+#keycloak set database configuration
+database:
+  vendor: postgres
+  hostname: postgresql.keycloak.svc.cluster.local
+  port: 5432
+  database: keycloak
+  username: keycloak
+  existingSecret: postgresql-credentials
+  existingSecretKey: password
+
+# Exposition via Ingress à configurer ultérieurement
+ingress:
+  enabled: false
+
+# Health checks
+health:
+  enabled: true
+
+metrics:
+  enabled: true
+
+command:
+  - /opt/keycloak/bin/kc.sh
+  - start
+  - --http-enabled=true
+  - --http-port=8080
+  - --hostname=http://keycloak.local:8080/auth
+  - --hostname-strict=false
